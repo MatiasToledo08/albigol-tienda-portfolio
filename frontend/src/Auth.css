@@ -1,0 +1,209 @@
+/* --- CONTENEDOR Y FONDO ANIMADO --- */
+.auth-container {
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  /* Animación sutil de entrada para toda la vista */
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* --- TARJETA CON EFECTOS --- */
+.auth-card {
+  background: #182032;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 170, 255, 0.15);
+  text-align: left;
+  color: #fff;
+  max-width: 420px;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  
+  /* Animación de elevación al cargar */
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover sutil en la tarjeta completa */
+.auth-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 170, 255, 0.25);
+}
+
+.auth-card h2 {
+  color: #57b8ff;
+  margin-bottom: 25px;
+  text-align: center;
+  font-size: 1.8rem;
+  letter-spacing: 0.5px;
+}
+
+/* --- INPUTS CON INTERACCIÓN Y NÉON --- */
+.auth-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.auth-group label {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #d0d5e0;
+  font-weight: 500;
+}
+
+.auth-group input {
+  padding: 14px;
+  border: 1.5px solid #28354f;
+  border-radius: 10px;
+  background: #0f1523;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animación de enfoque (Focus Glow) */
+.auth-group input:focus {
+  border-color: #00aaff;
+  background: #131b2e;
+  box-shadow: 0 0 12px rgba(0, 170, 255, 0.4);
+  transform: scale(1.01);
+}
+
+/* --- BOTÓN PRINCIPAL CON BRILLO --- */
+.auth-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #00aaff, #0056b3);
+  color: white;
+  font-size: 1.05rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 170, 255, 0.3);
+}
+
+/* Efecto de destello pasando sobre el botón */
+.auth-button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transform: rotate(30deg) translateY(-100%);
+  transition: transform 0.6s ease;
+}
+
+.auth-button:hover::after {
+  transform: rotate(30deg) translateY(100%);
+}
+
+.auth-button:hover {
+  background: linear-gradient(135deg, #00bfff, #0066cc);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 170, 255, 0.5);
+}
+
+.auth-button:active {
+  transform: translateY(0);
+}
+
+/* --- BOTÓN DE GOOGLE --- */
+.google-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  background-color: #ffffff;
+  color: #333;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.google-btn:hover {
+  background-color: #f8f9fa;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+}
+
+/* --- LINKS Y SEPARADOR --- */
+.auth-links {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #a0aec0;
+}
+
+.auth-links a {
+  color: #00aaff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.auth-links a:hover {
+  color: #57b8ff;
+  text-decoration: underline;
+}
+
+.auth-highlight {
+  font-weight: bold;
+  color: #00e5ff !important;
+}
+
+.auth-divider {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #28354f, transparent);
+  margin: 18px 0;
+}
+
+/* --- KEYFRAMES DE ANIMACIONES --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-container { padding: 16px 12px; }
+  .auth-card { padding: 26px 20px; border-radius: 16px; }
+  .auth-card h2 { margin-bottom: 19px; font-size: 1.55rem; }
+  .auth-group { margin-bottom: 16px; }
+  .auth-group label { margin-bottom: 6px; font-size: .84rem; }
+  .auth-group input { min-height: 44px; padding: 12px; font-size: 16px; }
+}

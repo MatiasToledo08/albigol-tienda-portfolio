@@ -1,0 +1,26 @@
+node_modules/
+.env
+.DS_Store
+# Dependencias
+node_modules/
+
+# Entornos
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Firebase keys
+backend/config/firebase-service-account.json
+backend/uploads/
+
+# Archivos del sistema
+.DS_Store
+
+# Generados localmente; no forman parte del código fuente
+output/
+tmp/
+frontend/build/
+albigol-mobile/.expo/

@@ -1,0 +1,63 @@
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 25px;
+  right: 25px;
+  background-color: #25d366;
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  z-index: 1000;
+  animation: fadeInUp 0.95s cubic-bezier(.18,.72,.22,1) both;
+  isolation: isolate;
+  transition: transform 0.42s cubic-bezier(.2,.8,.2,1), box-shadow 0.42s ease;
+}
+
+.whatsapp-float::after {
+  position: absolute;
+  z-index: 0;
+  inset: -5px;
+  border: 1px solid rgba(37, 211, 102, .28);
+  border-radius: 50%;
+  content: "";
+  animation: whatsapp-halo 4.2s ease-out infinite;
+}
+
+/* 🌟 Entrada desde abajo con fade suave */
+@keyframes fadeInUp {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes whatsapp-halo {
+  0% { opacity: .42; transform: scale(.9); }
+  78%, 100% { opacity: 0; transform: scale(1.35); }
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0 20px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-icon {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float { animation: none; transition: none; }
+  .whatsapp-float::after { animation: none; }
+}

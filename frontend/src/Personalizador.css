@@ -1,0 +1,126 @@
+.personalizador-container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.personalizador-title {
+  text-align: center;
+  color: #57b8ff;
+  font-size: 2rem;
+  margin-bottom: 25px;
+}
+
+.personalizador-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 35px;
+  background: #182032;
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Mockup de la remera y texto superpuesto */
+.preview-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0f1523;
+  border-radius: 12px;
+  padding: 25px;
+  border: 1px solid #28354f;
+}
+
+.camiseta-mockup {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+}
+
+.camiseta-mockup img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+}
+
+.estampado-back {
+  position: absolute;
+  top: 32%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #ffffff;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  width: 80%;
+  text-align: center;
+}
+
+.estampado-nombre {
+  font-family: 'Impact', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  word-break: break-all;
+}
+
+.estampado-numero {
+  font-family: 'Impact', sans-serif;
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+/* Opciones y Controles */
+.controles-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  color: #d0d5e0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-group input, 
+.form-group select {
+  background: #0f1523;
+  border: 1px solid #28354f;
+  color: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+  border-color: #00aaff;
+}
+
+.precio-resumen {
+  background: #0f1523;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #00aaff;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.precio-resumen h3 {
+  color: #00e5ff;
+  margin: 0;
+  font-size: 1.3rem;
+}
