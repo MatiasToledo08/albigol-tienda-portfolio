@@ -22,14 +22,9 @@ La app móvil usa el mismo carrito, checkout y órdenes del backend. Durante una
 
 ## Variables opcionales
 
-`EMAIL_USER` y `EMAIL_PASS` habilitan el formulario de contacto, los correos de recuperación, los comprobantes de compra, las actualizaciones de postventa y los avisos por cambio de estado del pedido. Para Gmail:
+`EMAIL_USER` y `BREVO_API_KEY` habilitan el formulario de contacto, los correos de recuperación, los comprobantes de compra, las actualizaciones de postventa y los avisos por cambio de estado. En Brevo, verificá el remitente y generá una clave API con permiso para correo transaccional. En Render, guardá ambos valores como variables de entorno; no los subas al repositorio.
 
-1. Activá la verificación en dos pasos en la cuenta que enviará los correos.
-2. En la configuración de seguridad de esa cuenta, creá una contraseña de aplicación para ALBIGOL.
-3. Copiá el código de 16 caracteres en `EMAIL_PASS` (sin espacios) y poné en `EMAIL_USER` la misma dirección de Gmail.
-4. Si el backend tiene `backend/.env`, actualizá ese archivo; el servidor lo carga antes que el `.env` de la raíz. Reiniciá el backend para que tome las nuevas variables.
-
-El error `535 5.7.8 Username and Password not accepted` significa que Gmail rechazó la autenticación. Revisá que el correo esté bien escrito y que `EMAIL_PASS` sea una contraseña de aplicación vigente, no la contraseña habitual de Gmail. Al cambiar la contraseña de la cuenta, Google puede revocar las contraseñas de aplicación y hay que generar otra. No compartas estas credenciales por el chat ni las subas al repositorio.
+En desarrollo local, si no configurás `BREVO_API_KEY`, podés usar Gmail mediante `EMAIL_USER` y `EMAIL_PASS`. `EMAIL_PASS` debe ser una contraseña de aplicación de Gmail, no la contraseña habitual. Cuando existe `BREVO_API_KEY`, el backend prioriza Brevo; en Render Free el envío por SMTP de Gmail no funciona.
 
 `GEMINI_API_KEY` habilita AlbiBot. El inicio con Google necesita las credenciales de Firebase Admin por `GOOGLE_APPLICATION_CREDENTIALS`, `FIREBASE_SERVICE_ACCOUNT_JSON` o credenciales de aplicación configuradas en el sistema.
 
