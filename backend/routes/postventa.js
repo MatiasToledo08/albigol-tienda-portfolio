@@ -33,7 +33,7 @@ const TRANSICIONES = {
 const normalizarTexto = (valor, maximo = 2000) => String(valor || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, maximo);
 
 async function enviarCorreoSeguro(destinatario, plantilla) {
-  if (!destinatario || !process.env.EMAIL_USER || !process.env.EMAIL_PASS) return false;
+  if (!destinatario || !transporter.isEmailConfigured()) return false;
   try {
     await transporter.sendMail({
       from: `"ALBIGOL" <${process.env.EMAIL_USER}>`,

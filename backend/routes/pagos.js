@@ -527,7 +527,7 @@ async function procesarPagoAprobado(paymentId, usuarioIdSolicitante) {
 async function enviarComprobante(checkout, orden) {
   try {
     const usuario = await Usuario.findById(checkout.usuario).select('nombre email');
-    if (!usuario?.email || !process.env.EMAIL_USER || !process.env.EMAIL_PASS) return;
+    if (!usuario?.email || !transporter.isEmailConfigured()) return;
     const correo = crearEmailConfirmacionCompra(usuario, orden);
     const avisoStock = orden.incidenciaStock
       ? '<p style="padding:12px 14px;border-radius:10px;background:#fff7e8;color:#80540b;font-size:13px"><strong>Revisión de disponibilidad:</strong> nuestro equipo está revisando un detalle del pedido y se comunicará con vos.</p>'

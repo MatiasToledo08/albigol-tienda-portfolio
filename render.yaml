@@ -22,6 +22,10 @@ services:
         sync: false
       - key: ALLOWED_ORIGINS
         value: https://albigol-tienda-portfolio-web-169209348.onrender.com
+      - key: EMAIL_USER
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
       - key: FRONTEND_URL
         value: https://albigol-tienda-portfolio-web-169209348.onrender.com
       - key: BACKEND_PUBLIC_URL

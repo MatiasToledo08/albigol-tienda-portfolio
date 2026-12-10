@@ -1797,8 +1797,8 @@ app.post('/contacto', limitarContacto, async (req, res) => {
   if (mensaje.length < 10 || mensaje.length > 3000) {
     return res.status(400).json({ mensaje: 'El mensaje debe tener entre 10 y 3000 caracteres.' });
   }
-  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-    return res.status(503).json({ mensaje: 'El envío de correo no está configurado. Configurá EMAIL_USER y EMAIL_PASS en el backend.' });
+  if (!transporter.isEmailConfigured()) {
+    return res.status(503).json({ mensaje: 'El envío de correo no está configurado. Configurá EMAIL_USER y BREVO_API_KEY en el backend.' });
   }
 
   try {
@@ -1871,7 +1871,7 @@ app.put('/ordenes/:id', authMiddleware, esAdmin, async (req, res) => {
     };
 
     let correoEnviado = false;
-    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+    if (transporter.isEmailConfigured()) {
       try {
         await transporter.sendMail(mailOptions);
         correoEnviado = true;
