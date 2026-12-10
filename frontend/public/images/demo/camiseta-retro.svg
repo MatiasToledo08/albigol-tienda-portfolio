@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600">
+  <defs>
+    <clipPath id="jersey"><path d="M164 112 220 78q20 26 40 0l56 34 82 44-38 89-42-23v278H162V222l-42 23-38-89z"/></clipPath>
+  </defs>
+  <rect width="480" height="600" rx="28" fill="#f4f1e9"/>
+  <circle cx="240" cy="295" r="178" fill="#e8e1d2"/>
+  <g clip-path="url(#jersey)">
+    <path fill="#f7f3e7" d="M70 70h340v450H70z"/>
+    <path fill="#8ab8d3" d="M70 180h340v18H70zm0 70h340v18H70zm0 70h340v18H70zm0 70h340v18H70z"/>
+    <path fill="#d1a954" d="M70 440h340v12H70z"/>
+  </g>
+  <path d="M164 112 220 78q20 26 40 0l56 34 82 44-38 89-42-23v278H162V222l-42 23-38-89z" fill="none" stroke="#4c6170" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M220 79q20 44 40 0" fill="none" stroke="#4c6170" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="286" cy="278" r="21" fill="#f7f3e7" stroke="#4c6170" stroke-width="3"/>
+  <text x="286" y="285" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#4c6170">AB</text>
+</svg>

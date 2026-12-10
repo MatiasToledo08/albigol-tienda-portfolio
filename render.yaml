@@ -1,0 +1,52 @@
+services:
+  - type: web
+    name: albigol-tienda-portfolio-api-169209348
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: node index.js
+    healthCheckPath: /health
+    initialDeployHook: node scripts/seedDemoCatalog.js
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://albigol-tienda-portfolio-web-169209348.onrender.com
+      - key: FRONTEND_URL
+        value: https://albigol-tienda-portfolio-web-169209348.onrender.com
+      - key: BACKEND_PUBLIC_URL
+        fromService:
+          type: web
+          name: albigol-tienda-portfolio-api-169209348
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PUBLIC_API_URL
+        fromService:
+          type: web
+          name: albigol-tienda-portfolio-api-169209348
+          envVarKey: RENDER_EXTERNAL_URL
+  - type: web
+    name: albigol-tienda-portfolio-web-169209348
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: build
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: REACT_APP_API_URL
+        fromService:
+          type: web
+          name: albigol-tienda-portfolio-api-169209348
+          envVarKey: RENDER_EXTERNAL_URL
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
