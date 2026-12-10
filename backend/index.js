@@ -39,6 +39,7 @@ const { normalizarCodigoPostal, normalizarDireccionEnvio, cotizarEnvio } = requi
 const { GRIDFS_BUCKET_NAME, obtenerBucketGridFS, crearAlmacenamientoGridFS } = require('./services/gridfsStorage');
 const { notificarCambioEstadoPedido } = require('./services/notificaciones');
 const { buscarCodigosPostales, buscarLocalidadesPorCodigoPostal } = require('./services/catalogoCodigosPostales');
+const { asegurarCatalogoDemo } = require('./scripts/seedDemoCatalog');
 const {
   crearMovimientosDeCambio,
   eliminarMovimientos,
@@ -309,10 +310,17 @@ app.use('/api/auth', authRoutes);
 app.use('/postventa', postventaRoutes);
 app.use("/cupones", cuponRoutes);
 
-// Conexión a MongoDB
+// Conexión a MongoDB y preparación opcional del catálogo de demostración.
+let baseDeDatosLista = false;
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("🟢 Conectado a MongoDB"))
-  .catch(err => console.error("🔴 Error al conectar a MongoDB", err));
+  .then(async () => {
+    console.log("🟢 Conectado a MongoDB");
+    if (process.env.SEED_DEMO_CATALOG === 'true') await asegurarCatalogoDemo();
+    baseDeDatosLista = true;
+  })
+  .catch((error) => {
+    console.error("🔴 Error al conectar o preparar MongoDB", error);
+  });
 
 // Middleware para verificar Admin
 function esAdmin(req, res, next) {
@@ -325,8 +333,9 @@ app.get('/', (req, res) => {
 });
 
 app.get('/health', (req, res) => {
-  res.status(mongoose.connection.readyState === 1 ? 200 : 503).json({
-    estado: mongoose.connection.readyState === 1 ? 'ok' : 'sin_base_de_datos',
+  const listo = mongoose.connection.readyState === 1 && baseDeDatosLista;
+  res.status(listo ? 200 : 503).json({
+    estado: listo ? 'ok' : 'sin_base_de_datos',
   });
 });
 

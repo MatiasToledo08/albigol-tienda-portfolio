@@ -59,10 +59,7 @@ const productosDemo = [
   },
 ];
 
-async function cargarCatalogoDemo() {
-  if (!process.env.MONGO_URI) throw new Error('Falta configurar MONGO_URI.');
-  await mongoose.connect(process.env.MONGO_URI);
-
+async function asegurarCatalogoDemo() {
   const cantidad = await Camiseta.countDocuments();
   if (cantidad === 0) {
     await Camiseta.insertMany(productosDemo);
@@ -72,11 +69,25 @@ async function cargarCatalogoDemo() {
   }
 }
 
-cargarCatalogoDemo()
-  .catch((error) => {
+async function cargarCatalogoDemo() {
+  const conexionYaAbierta = mongoose.connection.readyState === 1;
+  if (!conexionYaAbierta) {
+    if (!process.env.MONGO_URI) throw new Error('Falta configurar MONGO_URI.');
+    await mongoose.connect(process.env.MONGO_URI);
+  }
+
+  try {
+    await asegurarCatalogoDemo();
+  } finally {
+    if (!conexionYaAbierta && mongoose.connection.readyState !== 0) await mongoose.disconnect();
+  }
+}
+
+if (require.main === module) {
+  cargarCatalogoDemo().catch((error) => {
     console.error('No se pudo cargar el catálogo de demostración:', error.message);
     process.exitCode = 1;
-  })
-  .finally(async () => {
-    if (mongoose.connection.readyState !== 0) await mongoose.disconnect();
   });
+}
+
+module.exports = { asegurarCatalogoDemo, cargarCatalogoDemo };
