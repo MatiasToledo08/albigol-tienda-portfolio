@@ -11,6 +11,7 @@ import DetalleCamiseta from './DetalleCamiseta';
 import { cssTransition, ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './StorefrontTheme.css';
+import './Responsive.css';
 import Contacto from './Contacto';
 import Perfil from "./Perfil";
 import ForgotPassword from "./ForgotPassword";
